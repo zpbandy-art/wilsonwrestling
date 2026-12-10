@@ -66,6 +66,7 @@ async function loadAll() {
 
 /* ---------- Rules ---------- */
 // Methods that are recorded but never shown on the public site.
+// Exception: a forfeit one of ours WON is shown and counts on that wrestler's record.
 const HIDDEN_METHODS = new Set(["FF", "DF", "SCR"]);
 // Team points a bout win is worth in a dual.
 const DUAL_POINTS = { F: 6, TF: 5, MD: 4, D: 3, FF: 6, DF: 6, DQ: 6 };
@@ -74,7 +75,7 @@ const isYes = v => /^(y|yes|true|1|x)$/i.test(v || "");
 
 // Shown publicly: has one of our wrestlers and isn't a hidden method.
 function isVisible(b) {
-  return b.wrestler && !HIDDEN_METHODS.has(b.method);
+  return b.wrestler && (!HIDDEN_METHODS.has(b.method) || (b.method === "FF" && b.result === "W"));
 }
 // Counts toward an individual's record.
 function countsForRecord(b) {
@@ -82,7 +83,7 @@ function countsForRecord(b) {
 }
 
 function wrestlerStats(id, bouts) {
-  const s = { W: 0, L: 0, F: 0, TF: 0, MD: 0, D: 0, matches: 0 };
+  const s = { W: 0, L: 0, F: 0, TF: 0, MD: 0, D: 0, FF: 0, matches: 0 };
   for (const b of bouts) {
     if (b.wrestler !== id || !countsForRecord(b)) continue;
     s.matches++;

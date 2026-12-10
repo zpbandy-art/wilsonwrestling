@@ -103,6 +103,7 @@ const isDualType = ev => ev.type === "dual" || ev.type === "tri" || ev.type === 
 const eventField = ev => (ev.field || "").split("|").map(x => x.trim()).filter(Boolean);
 
 // Dual scores per opponent, calculated from bouts (including hidden ones).
+// Shown only once the meet has final=yes in events.csv, so a partly entered meet never posts a wrong score.
 function dualScores(ev, bouts) {
   if (!isDualType(ev)) return [];
   return eventOpponents(ev, bouts).map(opp => {
@@ -114,7 +115,7 @@ function dualScores(ev, bouts) {
       if (b.result === "W") us += pts;
       else if (b.result === "L") them += pts;
     }
-    return { opp, us, them, played: n > 0 };
+    return { opp, us, them, played: n > 0 && isYes(ev.final) };
   });
 }
 

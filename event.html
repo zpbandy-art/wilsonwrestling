@@ -41,9 +41,9 @@
 
 </main>
 <footer class="footer" id="footer"></footer>
-<script src="shared.js?v=15"></script>
+<script src="shared.js?v=16"></script>
 <script>
-const VERSION = "2.4";
+const VERSION = "2.5";
 setFooter(VERSION);
 
 const id = new URLSearchParams(location.search).get("id");
@@ -81,8 +81,9 @@ loadAll().then(data => {
       const list = bouts.filter(b => b.opp_school === s.opp).sort(byWeight);
       if (!s.played && !list.length) continue;
       const wl = s.us > s.them ? "W" : s.us < s.them ? "L" : "";
-      h += `<div class="card"><div class="score-line"><span class="sch">${schoolLogo(data, "wilson")}Wilson Memorial</span><span class="${wl}">${s.us}</span></div>
+      if (s.played) h += `<div class="card"><div class="score-line"><span class="sch">${schoolLogo(data, "wilson")}Wilson Memorial</span><span class="${wl}">${s.us}</span></div>
         <div class="score-line"><span class="sch">${schoolLogo(data, s.opp)}${esc(schoolName(data, s.opp))}</span><span>${s.them}</span></div></div>`;
+      else h += `<div class="card"><div class="score-line"><span class="sch">${schoolLogo(data, s.opp)}vs ${esc(schoolName(data, s.opp))}</span></div></div>`;
       if (list.length) h += `<div class="card">${list.map(b => boutRow(data, b, false)).join("")}</div>`;
     }
     const other = bouts.filter(b => !eventOpponents(ev, data.bouts).includes(b.opp_school)).sort(byWeight);

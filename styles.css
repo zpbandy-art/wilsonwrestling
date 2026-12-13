@@ -303,3 +303,21 @@ table.stats tr.dim td { color: var(--muted); }
   font: 600 12px "Barlow Condensed", sans-serif; letter-spacing: .06em; color: var(--muted); }
 .flo-btn { display: block; margin-top: 10px; text-align: center; background: var(--green); color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; padding: 10px 12px; border-radius: 999px; border: 2px solid var(--yellow); }
 .flo-btn + .field-btn { margin-top: 8px; }
+
+/* Directions sheet */
+button.map-link { background: none; border: 0; padding: 0; font-family: inherit; text-align: left; cursor: pointer; }
+.maps-sheet { border: 0; padding: 0; width: 100%; max-width: 480px; margin: auto auto 0; background: var(--card); color: var(--text); border-radius: 18px 18px 0 0; }
+.maps-sheet::backdrop { background: rgba(0,0,0,.4); }
+.sheet-in { padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); }
+.maps-sheet h3 { margin: 0; font-size: 17px; }
+.maps-sheet p { margin: 2px 0 10px; font-size: 13px; color: var(--muted); }
+.sheet-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 10px 2px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: 600 15px Inter, sans-serif; text-align: left; text-decoration: none; cursor: pointer; }
+.sheet-row img { width: 30px; height: 30px; border-radius: 8px; }
+.sheet-row img.ic-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .sheet-row img.ic-light { display: none; }
+  :root:not([data-theme="light"]) .sheet-row img.ic-dark { display: block; }
+}
+:root[data-theme="dark"] .sheet-row img.ic-light { display: none; }
+:root[data-theme="dark"] .sheet-row img.ic-dark { display: block; }
+.sheet-cancel { justify-content: center; margin-top: 8px; border-top: 0; border-radius: 12px; background: var(--chip); }

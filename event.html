@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=15">
+<link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
 <header class="top">
@@ -41,9 +41,9 @@
 
 </main>
 <footer class="footer" id="footer"></footer>
-<script src="shared.js?v=17"></script>
+<script src="shared.js?v=18"></script>
 <script>
-const VERSION = "2.7";
+const VERSION = "2.8";
 setFooter(VERSION);
 
 const id = new URLSearchParams(location.search).get("id");
@@ -69,7 +69,7 @@ loadAll().then(data => {
   let h = `<div class="card"><h2>${esc(title)}</h2>
     <div>${esc(fmtDateRange(ev, { weekday: "long", month: "long", day: "numeric" }))}${" · " + esc(fmtTime(ev.time) || "Time TBA")}</div>
     ${v.name || ev.venue ? `<div class="muted">${esc(v.name || ev.venue)}</div>` : ""}
-    ${v.address ? `<a class="map-link" href="https://maps.google.com/?q=${encodeURIComponent(v.address)}" target="_blank" rel="noopener">${esc(v.address)} &#8599;</a>` : ""}
+    ${v.address ? `<button type="button" class="map-link" id="mapsBtn">${esc(v.address)} &#8599;</button>` : ""}
     ${ev.team_place ? `<div style="margin-top:6px"><b>Team finish:</b> ${esc(ev.team_place)}</div>` : ""}
     ${/^https:\/\/(www\.)?(flowrestling\.org|trackwrestling\.com)\//.test(ev.flo || "") ? `<a class="flo-btn" href="${esc(ev.flo)}" target="_blank" rel="noopener">FloWrestling: brackets &amp; live results &#8599;</a>` : ""}
     ${field.length > 1 ? `<button class="field-btn" id="fieldBtn">${field.length + 1} teams attending &rsaquo;</button>` : ""}
@@ -103,6 +103,7 @@ loadAll().then(data => {
   if (pics.length) h += `<a class="photo-link" href="photos.html#ev${encodeURIComponent(ev.id)}">
     <img src="photos/thumbs/${encodeURIComponent(pics[0].file)}" alt=""><span><b>Photos</b>${pics.length} from this meet &rsaquo;</span></a>`;
   el.innerHTML = h;
+  document.getElementById("mapsBtn")?.addEventListener("click", () => openMapsSheet(v.name || ev.venue, v.address));
   if (field.length > 1) {
     const dlg = document.getElementById("fieldDlg");
     const host = (data.venueBySlug[ev.venue] || {}).school || "";

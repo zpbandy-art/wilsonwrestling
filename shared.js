@@ -232,3 +232,41 @@ function showError(el, e) {
 }
 
 document.addEventListener("DOMContentLoaded", () => { initTheme(); initPhotosNav(); });
+
+/* ---------- Directions sheet ---------- */
+// Tapping an address offers Apple Maps / Google Maps / Waze / Copy, like the soccer site.
+function mapsLinks(address) {
+  const q = encodeURIComponent(address);
+  return {
+    apple: `https://maps.apple.com/?daddr=${q}`,
+    google: `https://www.google.com/maps/dir/?api=1&destination=${q}`,
+    waze: `https://waze.com/ul?q=${q}&navigate=yes`,
+  };
+}
+
+function openMapsSheet(name, address) {
+  document.getElementById("mapsSheet")?.remove();
+  const links = mapsLinks(address);
+  const icon = f => `<img class="ic-light" src="icons/${f}.png" alt=""><img class="ic-dark" src="icons/${f}-dark.png" alt="">`;
+  const row = (href, file, label) => `<a class="sheet-row" href="${esc(href)}" target="_blank" rel="noopener">${icon(file)}${label}</a>`;
+  const d = document.createElement("dialog");
+  d.id = "mapsSheet";
+  d.className = "maps-sheet";
+  d.innerHTML = `<div class="sheet-in"><h3>${esc(name)}</h3><p>${esc(address)}</p>
+    ${row(links.apple, "apple-maps", "Apple Maps")}
+    ${row(links.google, "google-maps", "Google Maps")}
+    ${row(links.waze, "waze", "Waze")}
+    <button type="button" class="sheet-row" data-copy>Copy address</button>
+    <button type="button" class="sheet-row sheet-cancel">Cancel</button></div>`;
+  document.body.appendChild(d);
+  d.addEventListener("click", async e => {
+    if (e.target.closest("[data-copy]")) {
+      const btn = e.target.closest("[data-copy]");
+      try { await navigator.clipboard.writeText(address); btn.textContent = "Address copied"; }
+      catch (err) { btn.textContent = "Couldn't copy"; return; }
+      setTimeout(() => d.close(), 900);
+    } else if (e.target === d || e.target.closest(".sheet-cancel")) d.close();
+    else if (e.target.closest("a.sheet-row")) setTimeout(() => d.close(), 300);
+  });
+  d.showModal();
+}

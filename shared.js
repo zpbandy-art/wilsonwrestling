@@ -182,15 +182,19 @@ function eventTitle(data, ev) {
 function isHome(data, ev) {
   return isYes((data.venueBySlug[ev.venue] || {}).home);
 }
-// "Girls" on girls-only events, "Boys" on boys-only tournaments, nothing when both (or unknown).
+// Tournaments carry a Girls and/or Boys tag (both for shared ones). Meets carry none.
 const isTournament = ev => ev.type === "tournament" || ev.type === "duals";
 function divisionTag(ev) {
-  if (ev.division === "girls") return ' <span class="tag">Girls</span>';
-  if (ev.division === "boys" && isTournament(ev)) return ' <span class="tag">Boys</span>';
-  return "";
+  if (!isTournament(ev)) return "";
+  const d = ev.division;
+  return (d === "girls" || d === "both" ? ' <span class="tag girls">Girls</span>' : "") +
+         (d === "boys" || d === "both" ? ' <span class="tag boys">Boys</span>' : "");
 }
+// Short school name for schedule rows: no gym/auditorium and no "HS". The event page shows the full name.
 function venueName(data, ev) {
-  return (data.venueBySlug[ev.venue] || {}).name || ev.venue || "";
+  if (ev.venue === "wilson") return "Wilson Memorial";
+  const full = (data.venueBySlug[ev.venue] || {}).name || ev.venue || "";
+  return full.split(" - ")[0].replace(/\s+(Senior HS|HS)\b/, "");
 }
 
 // Bout result text like "Fall 1:23" or "Dec. 7-3".

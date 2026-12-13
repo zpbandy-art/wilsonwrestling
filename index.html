@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=18">
+<link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
 <header class="top">
@@ -44,9 +44,9 @@
 
 </main>
 <footer class="footer" id="footer"></footer>
-<script src="shared.js?v=19"></script>
+<script src="shared.js?v=22"></script>
 <script>
-const VERSION = "3.1";
+const VERSION = "3.5";
 setFooter(VERSION);
 
 function evRow(data, ev) {
@@ -68,12 +68,9 @@ function evRow(data, ev) {
     res = `<div>${esc(ev.team_place)}</div>`;
   }
   const meta = [dw, fmtTime(ev.time) || "Time TBA", venueName(data, ev)].filter(Boolean).join(" · ");
-  const tag = isHome(data, ev) ? ' <span class="tag home">Home</span>' :
-              ev.type === "tournament" ? ' <span class="tag">Tourn.</span>' :
-              ev.type === "duals" ? ' <span class="tag">Duals</span>' : "";
   return `<a class="ev" href="event.html?id=${encodeURIComponent(ev.id)}">
     <div class="date"><div class="m">${m}</div><div class="d${ev.end_date && ev.end_date !== ev.date ? " rng" : ""}">${d.getDate()}${ev.end_date && ev.end_date !== ev.date ? "–" + parseDate(ev.end_date).getDate() : ""}</div></div>
-    <div class="info"><div class="title">${esc(eventTitle(data, ev))}${tag}${divisionTag(ev)}</div><div class="meta">${esc(meta)}</div></div>
+    <div class="info"><div class="title">${esc(eventTitle(data, ev))}${divisionTag(ev)}</div><div class="meta">${esc(meta)}</div></div>
     <div class="res">${res}</div></a>`;
 }
 function isDone(data, ev) {

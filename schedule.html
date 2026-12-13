@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 <header class="top">
@@ -44,13 +44,23 @@
   <button data-f="up">Upcoming</button>
   <button data-f="done">Results</button>
 </div>
+<div class="filters sub" id="kinds">
+  <button data-k="all" class="on">All types</button>
+  <button data-k="meet">Meets</button>
+  <button data-k="tourn">Tournaments</button>
+</div>
+<div class="filters sub" id="divisions">
+  <button data-d="all" class="on">Everyone</button>
+  <button data-d="boys">Boys</button>
+  <button data-d="girls">Girls</button>
+</div>
 <div class="card" id="list"><p class="empty">Loading…</p></div>
 
 </main>
 <footer class="footer" id="footer"></footer>
-<script src="shared.js?v=18"></script>
+<script src="shared.js?v=19"></script>
 <script>
-const VERSION = "3.0";
+const VERSION = "3.1";
 setFooter(VERSION);
 
 function evRow(data, ev) {
@@ -77,27 +87,35 @@ function evRow(data, ev) {
               ev.type === "duals" ? ' <span class="tag">Duals</span>' : "";
   return `<a class="ev" href="event.html?id=${encodeURIComponent(ev.id)}">
     <div class="date"><div class="m">${m}</div><div class="d${ev.end_date && ev.end_date !== ev.date ? " rng" : ""}">${d.getDate()}${ev.end_date && ev.end_date !== ev.date ? "–" + parseDate(ev.end_date).getDate() : ""}</div></div>
-    <div class="info"><div class="title">${esc(eventTitle(data, ev))}${tag}${isYes(ev.girls) ? ' <span class="tag">Girls</span>' : ""}</div><div class="meta">${esc(meta)}</div></div>
+    <div class="info"><div class="title">${esc(eventTitle(data, ev))}${tag}${divisionTag(ev)}</div><div class="meta">${esc(meta)}</div></div>
     <div class="res">${res}</div></a>`;
 }
 function isDone(data, ev) {
   return eventEnd(ev) < todayISO() || data.bouts.some(b => b.event === ev.id) || !!ev.team_place;
 }
 
-let DATA = null, F = "all";
+let DATA = null, F = "all", KIND = "all", DIV = "all";
 function render() {
   let evs = DATA.events;
   if (F === "up") evs = evs.filter(e => !isDone(DATA, e));
   if (F === "done") evs = evs.filter(e => isDone(DATA, e));
+  if (KIND !== "all") evs = evs.filter(e => isTournament(e) === (KIND === "tourn"));
+  // Events marked "both" (or not marked yet) show under Boys and Girls.
+  if (DIV !== "all") evs = evs.filter(e => e.division !== (DIV === "boys" ? "girls" : "boys"));
   document.getElementById("list").innerHTML = evs.length ? evs.map(e => evRow(DATA, e)).join("") :
     '<p class="empty">Nothing here yet.</p>';
 }
-document.getElementById("filters").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  F = b.dataset.f;
-  document.querySelectorAll("#filters button").forEach(x => x.classList.toggle("on", x === b));
-  render();
-});
+function bindFilter(id, set) {
+  document.getElementById(id).addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    set(b.dataset);
+    document.querySelectorAll(`#${id} button`).forEach(x => x.classList.toggle("on", x === b));
+    render();
+  });
+}
+bindFilter("filters", d => F = d.f);
+bindFilter("kinds", d => KIND = d.k);
+bindFilter("divisions", d => DIV = d.d);
 loadAll().then(d => { DATA = d; render(); }).catch(e => showError(document.getElementById("list"), e));
 
 </script>

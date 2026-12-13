@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 <header class="top">
@@ -41,9 +41,9 @@
 
 </main>
 <footer class="footer" id="footer"></footer>
-<script src="shared.js?v=18"></script>
+<script src="shared.js?v=19"></script>
 <script>
-const VERSION = "3.0";
+const VERSION = "3.1";
 setFooter(VERSION);
 
 const id = new URLSearchParams(location.search).get("id");
@@ -66,7 +66,7 @@ loadAll().then(data => {
   const v = data.venueBySlug[ev.venue] || {};
   const where = [v.name || ev.venue, v.address].filter(Boolean).join(" · ");
   const field = eventField(ev);
-  let h = `<div class="card"><h2>${esc(title)}${isYes(ev.girls) ? ' <span class="tag">Girls</span>' : ""}</h2>
+  let h = `<div class="card"><h2>${esc(title)}${divisionTag(ev)}</h2>
     <div>${esc(fmtDateRange(ev, { weekday: "long", month: "long", day: "numeric" }))}${" · " + esc(fmtTime(ev.time) || "Time TBA")}</div>
     ${v.name || ev.venue ? `<div class="muted">${esc(v.name || ev.venue)}</div>` : ""}
     ${v.address ? `<button type="button" class="map-link" id="mapsBtn">${esc(v.address)} &#8599;</button>` : ""}

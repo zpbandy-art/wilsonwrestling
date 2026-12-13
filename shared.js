@@ -182,6 +182,13 @@ function eventTitle(data, ev) {
 function isHome(data, ev) {
   return isYes((data.venueBySlug[ev.venue] || {}).home);
 }
+// "Girls" on girls-only events, "Boys" on boys-only tournaments, nothing when both (or unknown).
+const isTournament = ev => ev.type === "tournament" || ev.type === "duals";
+function divisionTag(ev) {
+  if (ev.division === "girls") return ' <span class="tag">Girls</span>';
+  if (ev.division === "boys" && isTournament(ev)) return ' <span class="tag">Boys</span>';
+  return "";
+}
 function venueName(data, ev) {
   return (data.venueBySlug[ev.venue] || {}).name || ev.venue || "";
 }

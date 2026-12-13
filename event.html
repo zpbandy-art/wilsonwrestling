@@ -43,7 +43,7 @@
 <footer class="footer" id="footer"></footer>
 <script src="shared.js?v=18"></script>
 <script>
-const VERSION = "2.8";
+const VERSION = "2.9";
 setFooter(VERSION);
 
 const id = new URLSearchParams(location.search).get("id");
@@ -66,7 +66,7 @@ loadAll().then(data => {
   const v = data.venueBySlug[ev.venue] || {};
   const where = [v.name || ev.venue, v.address].filter(Boolean).join(" · ");
   const field = eventField(ev);
-  let h = `<div class="card"><h2>${esc(title)}</h2>
+  let h = `<div class="card"><h2>${esc(title)}${isYes(ev.girls) ? ' <span class="tag">Girls</span>' : ""}</h2>
     <div>${esc(fmtDateRange(ev, { weekday: "long", month: "long", day: "numeric" }))}${" · " + esc(fmtTime(ev.time) || "Time TBA")}</div>
     ${v.name || ev.venue ? `<div class="muted">${esc(v.name || ev.venue)}</div>` : ""}
     ${v.address ? `<button type="button" class="map-link" id="mapsBtn">${esc(v.address)} &#8599;</button>` : ""}

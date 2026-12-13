@@ -50,7 +50,7 @@
 <footer class="footer" id="footer"></footer>
 <script src="shared.js?v=18"></script>
 <script>
-const VERSION = "2.8";
+const VERSION = "2.9";
 setFooter(VERSION);
 
 function evRow(data, ev) {
@@ -77,7 +77,7 @@ function evRow(data, ev) {
               ev.type === "duals" ? ' <span class="tag">Duals</span>' : "";
   return `<a class="ev" href="event.html?id=${encodeURIComponent(ev.id)}">
     <div class="date"><div class="m">${m}</div><div class="d${ev.end_date && ev.end_date !== ev.date ? " rng" : ""}">${d.getDate()}${ev.end_date && ev.end_date !== ev.date ? "–" + parseDate(ev.end_date).getDate() : ""}</div></div>
-    <div class="info"><div class="title">${esc(eventTitle(data, ev))}${tag}</div><div class="meta">${esc(meta)}</div></div>
+    <div class="info"><div class="title">${esc(eventTitle(data, ev))}${tag}${isYes(ev.girls) ? ' <span class="tag">Girls</span>' : ""}</div><div class="meta">${esc(meta)}</div></div>
     <div class="res">${res}</div></a>`;
 }
 function isDone(data, ev) {

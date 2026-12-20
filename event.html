@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=19">
+<link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 <header class="top">
@@ -41,9 +41,9 @@
 
 </main>
 <footer class="footer" id="footer"></footer>
-<script src="shared.js?v=22"></script>
+<script src="shared.js?v=23"></script>
 <script>
-const VERSION = "3.5";
+const VERSION = "3.6";
 setFooter(VERSION);
 
 const id = new URLSearchParams(location.search).get("id");
@@ -75,6 +75,16 @@ loadAll().then(data => {
     ${field.length > 1 ? `<button class="field-btn" id="fieldBtn">${field.length + 1} teams attending &rsaquo;</button>` : ""}
   </div>`;
   const bouts = data.bouts.filter(b => b.event === ev.id && isVisible(b));
+  const placers = eventPlacers(ev, data);
+  if (placers.length) {
+    h += `<div class="card top-h"><h3>Top Hornets</h3>${placers.map(p => {
+      const w = data.wrestlerById[p.id] || {};
+      const pic = `photos/headshots/${encodeURIComponent(w.photo || "placeholder.jpg")}?v=3`;
+      return `<div class="th-row"><div class="th-pic"><img src="${pic}" alt=""></div>
+        <div class="th-who"><a href="wrestler.html?id=${encodeURIComponent(p.id)}">${esc(fullName(w) || p.id)}</a><small>${esc(p.weight)} lbs</small></div>
+        <span class="th-pl${p.place <= 3 ? " m" + p.place : ""}" aria-label="${ordinal(p.place)} place" title="${ordinal(p.place)} place">${p.place <= 3 ? p.place : ordinal(p.place)}</span></div>`;
+    }).join("")}</div>`;
+  }
   const byWeight = (a, b) => (Number(a.weight) - Number(b.weight)) || (Number(a.id) - Number(b.id));
   if (isDualType(ev)) {
     for (const s of dualScores(ev, data.bouts)) {

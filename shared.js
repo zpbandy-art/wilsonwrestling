@@ -48,13 +48,14 @@ async function loadCSV(name, optional = false) {
 }
 
 async function loadAll() {
-  const [roster, events, bouts, venues, schools, photos] = await Promise.all([
+  const [roster, events, bouts, venues, schools, photos, placements] = await Promise.all([
     loadCSV("roster"), loadCSV("events"), loadCSV("bouts", true),
     loadCSV("venues", true), loadCSV("schools", true),
     SITE.photosEnabled ? loadCSV("photos", true) : Promise.resolve([]),
+    loadCSV("placements", true),
   ]);
   const data = {
-    roster, events, bouts, venues, schools, photos,
+    roster, events, bouts, venues, schools, photos, placements,
     wrestlerById: Object.fromEntries(roster.map(w => [w.id, w])),
     eventById: Object.fromEntries(events.map(e => [e.id, e])),
     venueBySlug: Object.fromEntries(venues.map(v => [v.slug, v])),
@@ -91,6 +92,32 @@ function wrestlerStats(id, bouts) {
     if (b.result === "W" && s[b.method] !== undefined) s[b.method]++;
   }
   return s;
+}
+
+// Top Hornets: our wrestlers' places at an individual tournament, best first.
+// Places come from the "Nth Place Match" rounds (win = N, loss = N+1). placements.csv
+// (event,wrestler,place,weight) overrides or fills in meets with no place match.
+// Shown through 6th, or through 8th when one of ours wrestled a 7th place match.
+function ordinal(n) { return n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : (n % 10 < 4 ? n % 10 : 0)]); }
+function eventPlacers(ev, data) {
+  if (ev.type !== "tournament") return [];
+  const mine = data.bouts.filter(b => b.event === ev.id && b.wrestler && !isYes(b.exhibition));
+  const found = new Map();
+  let max = 6;
+  for (const b of mine) {
+    const m = /^(\d+)(?:st|nd|rd|th) place match$/i.exec(b.round || "");
+    if (!m) continue;
+    const n = Number(m[1]);
+    if (n === 7) max = 8;
+    found.set(b.wrestler, { id: b.wrestler, place: b.result === "W" ? n : n + 1, weight: b.weight });
+  }
+  for (const p of data.placements || []) {
+    if (p.event !== ev.id || !p.wrestler || !p.place) continue;
+    const first = mine.find(b => b.wrestler === p.wrestler);
+    found.set(p.wrestler, { id: p.wrestler, place: Number(p.place), weight: p.weight || (first && first.weight) || "" });
+  }
+  return [...found.values()].filter(x => x.place <= max)
+    .sort((a, b) => a.place - b.place || Number(a.weight) - Number(b.weight));
 }
 
 function eventOpponents(ev, bouts) {

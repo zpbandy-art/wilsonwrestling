@@ -266,13 +266,13 @@ table.stats tr.dim td { color: var(--muted); }
 .ml-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
 .ml-head .wr-h { margin: 0; }
 .ml-sort { font: 600 12px "Inter", sans-serif; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
-.ml-group { border-top: 1px solid var(--line); padding: 10px 0 4px; }
-.ml-group:first-child { border-top: 0; }
-.ml-event { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; cursor: pointer; list-style: none; padding-bottom: 6px; }
+.ml-group { border-top: 0; padding: 0 0 4px; margin-top: 10px; }
+.ml-group:first-child { margin-top: 6px; }
+.ml-event { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; cursor: pointer; list-style: none; padding: 8px 10px; background: var(--chip); border-radius: 8px; margin-bottom: 4px; }
 .ml-event::-webkit-details-marker { display: none; }
-.ml-date { width: 30px; flex: none; text-align: center; line-height: 1; }
-.ml-date small { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
-.ml-date b { font: 700 20px "Barlow Condensed", sans-serif; }
+.ml-date { width: 38px; flex: none; text-align: center; line-height: 1; background: var(--card); border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.ml-date small { display: block; font-size: 9px; font-weight: 700; text-transform: uppercase; color: var(--muted); padding: 3px 0 2px; border-bottom: 1px solid var(--line); letter-spacing: .04em; }
+.ml-date b { display: block; font: 700 20px "Barlow Condensed", sans-serif; padding: 2px 0 3px; }
 .ml-title { flex: 1; min-width: 0; font: 700 17px/1.2 "Barlow Condensed", sans-serif; }
 .ml-rec { flex: none; font: 700 17px "Barlow Condensed", sans-serif; color: var(--muted); }
 .ml-row { display: flex; align-items: center; gap: 10px; padding: 7px 0 7px 40px; }
@@ -353,6 +353,6 @@ button.map-link { background: none; border: 0; padding: 0; font-family: inherit;
 .ml-subt { display: block; font: 500 12px "Inter", sans-serif; color: var(--muted); margin-top: 2px; }
 .ml-chev { flex: none; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 4px 3px 2px; transition: transform .15s; }
 details[open] > .ml-event .ml-chev { transform: rotate(-135deg); margin-bottom: -3px; }
-.ml-view { display: block; padding: 4px 0 8px 40px; font: 600 12px "Inter", sans-serif; color: var(--muted); text-decoration: none; }
 .ml-event .th-pl { min-width: 28px; height: 28px; font-size: 15px; }
 .ml-event .th-pl.m1, .ml-event .th-pl.m2, .ml-event .th-pl.m3 { width: 28px; font-size: 15px; }
+.ml-event .th-pl:not(.m1):not(.m2):not(.m3) { background: var(--card); }

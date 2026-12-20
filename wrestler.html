@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
 <header class="top">
@@ -38,7 +38,7 @@
 <footer class="footer" id="footer"></footer>
 <script src="shared.js?v=23"></script>
 <script>
-const VERSION = "3.6";
+const VERSION = "3.7";
 setFooter(VERSION);
 
 const id = new URLSearchParams(location.search).get("id");
@@ -112,15 +112,22 @@ loadAll().then(data => {
       <div class="ml-res ${b.result}"><b>${esc(b.result)}</b><span>${esc(boutDetail(b))}</span></div>
     </div>`;
   };
+  const newestId = groups.length ? groups[groups.length - 1].id : null;
   const groupHtml = g => {
     const d = parseDate(g.ev.date);
     const r = wrestlerStats(w.id, g.list);
-    return `<div class="ml-group">
-      <a class="ml-event" href="event.html?id=${encodeURIComponent(g.id)}">
+    const wt = (g.list.find(b => b.weight) || {}).weight;
+    const pl = eventPlacers(g.ev, data).find(p => p.id === w.id);
+    const sub = [wt ? wt + " lbs" : "", r.F ? r.F + (r.F === 1 ? " pin" : " pins") : ""].filter(Boolean).join(" · ");
+    const medal = pl ? `<span class="th-pl${pl.place <= 3 ? " m" + pl.place : ""}" title="${ordinal(pl.place)} place">${pl.place <= 3 ? pl.place : ordinal(pl.place)}</span>` : "";
+    return `<details class="ml-group"${g.id === newestId ? " open" : ""}>
+      <summary class="ml-event">
         <div class="ml-date"><small>${d.toLocaleDateString("en-US", { month: "short" })}</small><b>${d.getDate()}</b></div>
-        <div class="ml-title">${esc(eventTitle(data, g.ev))}</div>
-        <div class="ml-rec">${r.matches ? `${r.W}-${r.L}` : ""}</div>
-      </a>${g.list.map(matchRow).join("")}</div>`;
+        <div class="ml-title">${esc(eventTitle(data, g.ev))}${sub ? `<small class="ml-subt">${esc(sub)}</small>` : ""}</div>
+        ${medal}<div class="ml-rec">${r.matches ? `${r.W}-${r.L}` : ""}</div>
+        <span class="ml-chev" aria-hidden="true"></span>
+      </summary>${g.list.map(matchRow).join("")}
+      <a class="ml-view" href="event.html?id=${encodeURIComponent(g.id)}">View event</a></details>`;
   };
 
   h += `<section class="wr-sec"><div class="ml-head"><h3 class="wr-h">Match Log</h3>

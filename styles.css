@@ -268,7 +268,8 @@ table.stats tr.dim td { color: var(--muted); }
 .ml-sort { font: 600 12px "Inter", sans-serif; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
 .ml-group { border-top: 1px solid var(--line); padding: 10px 0 4px; }
 .ml-group:first-child { border-top: 0; }
-.ml-event { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+.ml-event { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; cursor: pointer; list-style: none; padding-bottom: 6px; }
+.ml-event::-webkit-details-marker { display: none; }
 .ml-date { width: 30px; flex: none; text-align: center; line-height: 1; }
 .ml-date small { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
 .ml-date b { font: 700 20px "Barlow Condensed", sans-serif; }
@@ -347,3 +348,11 @@ button.map-link { background: none; border: 0; padding: 0; font-family: inherit;
 .th-pl.m2 { background: #C4C7CC; color: #2C2C2C; }
 .th-pl.m3 { background: #C98A4B; color: #3E2410; }
 .th-pl.m1, .th-pl.m2, .th-pl.m3 { width: 34px; padding: 0; font-size: 18px; }
+
+/* Collapsible match-log events */
+.ml-subt { display: block; font: 500 12px "Inter", sans-serif; color: var(--muted); margin-top: 2px; }
+.ml-chev { flex: none; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 4px 3px 2px; transition: transform .15s; }
+details[open] > .ml-event .ml-chev { transform: rotate(-135deg); margin-bottom: -3px; }
+.ml-view { display: block; padding: 4px 0 8px 40px; font: 600 12px "Inter", sans-serif; color: var(--muted); text-decoration: none; }
+.ml-event .th-pl { min-width: 28px; height: 28px; font-size: 15px; }
+.ml-event .th-pl.m1, .ml-event .th-pl.m2, .ml-event .th-pl.m3 { width: 28px; font-size: 15px; }
